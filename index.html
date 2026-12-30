@@ -9,14 +9,13 @@
 <link rel="icon" href="portrait.jpg">
 <style>
   :root{
-    --page:#f4efec;
+    --page:#f7f2ee;
     --card:#fdfcfb;
-    --ink:#4d3533;
-    --muted:rgba(77,53,51,.7);
-    --accent:#73a89a;
-    --rule:rgba(77,53,51,.1);
-    --sans:"KMR Melange Grotesk",-apple-system,"Helvetica Neue",Arial,sans-serif;
-    --serif:Aime,Georgia,serif;
+    --ink:#241f1d;
+    --head:#4d3533;
+    --muted:#6f5c58;
+    --accent:#3f7d70;
+    --rule:#e6ddd7;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -24,227 +23,153 @@
     margin:0;
     background:var(--page);
     color:var(--ink);
-    font-family:var(--sans);
-    font-size:14px;
-    font-weight:400;
-    line-height:24px;
-    letter-spacing:-0.14px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;
+    line-height:1.65;
     -webkit-font-smoothing:antialiased;
   }
   .card{
     max-width:800px;
     margin:0 auto;
     background:var(--card);
-    padding:24px;
-    display:flex;
-    flex-direction:column;
-    gap:48px;
+    padding:28px 20px 40px;
   }
   @media (min-width:640px){
-    .card{padding:36px}
+    body{padding:24px 0}
+    .card{padding:44px 36px 52px;border-radius:14px}
   }
-  .id{
-    display:flex;
-    flex-wrap:wrap;
-    gap:16px;
-    align-items:flex-start;
-  }
-  @media (min-width:640px){
-    .id{gap:20px}
+  .serif{font-family:Georgia,"Times New Roman",Times,serif;font-weight:400;color:var(--head)}
+  header{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+  @media (min-width:560px){
+    header{flex-direction:row;align-items:center;gap:22px}
   }
   .portrait{
-    width:76px;
-    height:76px;
-    border-radius:20px;
-    object-fit:cover;
-    display:block;
-    background:#efe8e2;
+    width:88px;height:88px;flex:0 0 auto;border-radius:12px;object-fit:cover;
+    background:#eee7e1;display:block;
   }
-  @media (min-width:640px){
-    .portrait{width:88px;height:88px}
-  }
-  .id-text{flex:1 1 260px;min-width:0}
+  @media (min-width:560px){.portrait{width:104px;height:104px}}
   h1{
-    font-family:var(--serif);
-    font-weight:400;
-    font-size:28px;
-    line-height:1.1;
-    letter-spacing:-0.7px;
-    color:var(--ink);
-    margin:0;
-  }
-  @media (min-width:640px){
-    h1{font-size:36px;letter-spacing:-0.9px}
+    font-family:Georgia,"Times New Roman",Times,serif;
+    font-weight:400;color:var(--head);
+    font-size:clamp(26px,7vw,34px);
+    line-height:1.15;letter-spacing:-.01em;
+    margin:0 0 8px;
   }
   .role{
-    margin:24px 0 0;
-    font-weight:600;
-    color:var(--accent);
+    margin:0;font-size:14px;font-weight:600;color:var(--accent);
+    line-height:1.45;
   }
-  .text{
-    display:flex;
-    flex-direction:column;
-    gap:32px;
-  }
-  .p{
-    margin:0;
-    max-width:611px;
-  }
-  .group{
-    display:flex;
-    flex-direction:column;
-    gap:24px;
-  }
-  .head{
-    display:flex;
-    flex-direction:column;
-    gap:4px;
-    margin:0;
-  }
+  .intro{margin:26px 0 0;font-size:16px}
+  @media (min-width:560px){.intro{font-size:17px}}
+  section{margin-top:38px}
   .label{
-    margin:0;
+    margin:0 0 6px;font-size:13px;font-weight:600;letter-spacing:.02em;
     color:var(--muted);
-    font-weight:400;
   }
   h2{
-    font-family:var(--serif);
-    font-weight:400;
-    font-size:21px;
-    line-height:1.1;
-    letter-spacing:-0.525px;
-    color:var(--ink);
-    margin:0;
+    font-family:Georgia,"Times New Roman",Times,serif;
+    font-weight:400;color:var(--head);
+    font-size:clamp(20px,5.2vw,24px);
+    line-height:1.3;margin:0 0 14px;
   }
-  .subhead{
-    font-family:var(--sans);
-    font-size:14px;
-    font-weight:400;
-    line-height:24px;
-    letter-spacing:-0.14px;
-    color:var(--muted);
-    margin:0;
+  p{margin:0 0 14px}
+  p:last-child{margin-bottom:0}
+  .lead{font-weight:600;color:var(--head)}
+  .note{
+    margin-top:14px;padding-left:14px;border-left:2px solid var(--rule);
+    color:var(--muted);font-size:15px;
   }
-  strong{font-weight:700;color:var(--ink)}
-  .bar{
-    margin:0;
-    padding-left:16px;
-    font-weight:600;
-    max-width:611px;
+  .skills{margin:0;display:grid;gap:14px}
+  @media (min-width:560px){
+    .skills{grid-template-columns:150px 1fr;gap:12px 20px}
   }
-  .rows{display:flex;flex-direction:column}
-  .row{
-    display:flex;
-    padding:12px 0;
-    border-bottom:1px solid var(--rule);
-  }
-  .row-main{display:flex;flex-direction:column;flex:1 1 auto;min-width:0}
-  .row-label{font-weight:600}
-  .row-detail{color:var(--muted)}
-  a{
-    color:var(--ink);
-    text-decoration:underline;
-    text-underline-offset:2px;
-  }
-  a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .closing{
-    margin:0;
-    color:var(--muted);
-    max-width:611px;
-  }
-  @media (max-width:639px){
-    .p,.bar,.closing{max-width:none}
+  .skills dt{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+  .skills dd{margin:0;font-size:15px}
+  @media (min-width:560px){.skills dd{font-size:16px}}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(63,125,112,.35)}
+  a:hover{border-bottom-color:var(--accent)}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+  .contact{margin:0;display:grid;gap:8px;font-size:16px}
+  .contact span{color:var(--muted);font-size:14px;display:block}
+  footer{
+    margin-top:44px;padding-top:18px;border-top:1px solid var(--rule);
+    color:var(--muted);font-size:13px;line-height:1.6;
   }
 </style>
 </head>
 <body>
 <main class="card">
 
-  <div class="id">
-    <img class="portrait" src="portrait.jpg" width="88" height="88" alt="Rasul Muthu A">
-    <div class="id-text">
+  <header>
+    <img class="portrait" src="portrait.jpg" width="104" height="104" alt="Rasul Muthu A">
+    <div>
       <h1>Rasul Muthu A</h1>
       <p class="role">Programmer Analyst at Cognizant · Chennai, open to relocation</p>
     </div>
-  </div>
+  </header>
 
-  <div class="text">
-    <p class="p">I write EDI mapping specifications and set up the file transfers that carry them: IBM Sterling Integrator and File Gateway, ANSI X12 and EDIFACT, SFTP. Two years in retail B2B integration, most recently moving file transfers from SAP PI/PO to SAP BTP Integration Suite. I am looking for integration engineer, EDI analyst and managed file transfer roles, and working toward iPaaS.</p>
-  </div>
+  <p class="intro">I write EDI mapping specifications and set up the file transfers that carry them: IBM Sterling Integrator and File Gateway, ANSI X12 and EDIFACT, SFTP. Two years in retail B2B integration, most recently moving file transfers from SAP PI/PO to SAP BTP Integration Suite. I am looking for integration engineer, EDI analyst and managed file transfer roles, and working toward iPaaS.</p>
 
-  <section class="group">
-    <hgroup class="head">
-      <p class="label">Case study 1</p>
-      <h2>Mapping reference sheets for six transaction sets</h2>
-    </hgroup>
-    <div class="text">
-      <p class="p"><strong>The problem.</strong> ORDERS, ORDRSP, DESADV, INVOIC, PRICAT and SLSRPT, each with its own segments, qualifiers and conditions. A mapping reference sheet is what a map gets built from, so the logic behind every field has to be written down the same way every time.</p>
-      <p class="p"><strong>What I built.</strong> I built the 12-column template the sheets are written in: source and target segment, element, field, logic, condition, qualifier, hardcoded value, position and remarks. For each transaction set I set out the field-level logic, direct, hardcoded, conditional, lookup-based and qualifier-based, plus concatenation and default values. Before documenting a mapping I traced incoming transactions through the existing Sterling maps and business processes to confirm how segments and qualifiers were actually handled.</p>
-      <p class="bar">The template is now used across customer maps, so the sheet a developer works from has the same columns whichever transaction set it covers.</p>
+  <section>
+    <p class="label">Case study 1</p>
+    <h2>Mapping reference sheets for six transaction sets</h2>
+    <p><span class="lead">The problem.</span> ORDERS, ORDRSP, DESADV, INVOIC, PRICAT and SLSRPT, each with its own segments, qualifiers and conditions. A mapping reference sheet is what a map gets built from, so the logic behind every field has to be written down the same way every time.</p>
+    <p><span class="lead">What I built.</span> I built the 12-column template the sheets are written in: source and target segment, element, field, logic, condition, qualifier, hardcoded value, position and remarks. For each transaction set I set out the field-level logic, direct, hardcoded, conditional, lookup-based and qualifier-based, plus concatenation and default values. Before documenting a mapping I traced incoming transactions through the existing Sterling maps and business processes to confirm how segments and qualifiers were actually handled.</p>
+    <p class="note">The template is now used across customer maps, so the sheet a developer works from has the same columns whichever transaction set it covers.</p>
+  </section>
+
+  <section>
+    <p class="label">Case study 2</p>
+    <h2>Moving file transfers off SAP PI/PO onto BTP</h2>
+    <p><span class="lead">The problem.</span> A SAP PI/PO to SAP BTP Integration Suite migration carried a managed file transfer workstream: more than 30 file-transfer flows, each with its own source, archive and destination directories, filename patterns and transfer conditions. The scope was the MFT workstream only, with no SAP development in it.</p>
+    <p><span class="lead">What I built.</span> I worked through the migration requirement sheets flow by flow and configured File Agent rules with source, archive and destination paths and the right server script for each one. I set up Sterling Integrator mailboxes and routing rules so migrated files went to the correct destination, and built and validated three transfer patterns: file-to-SFTP, SFTP-to-file and SFTP-to-SFTP. Directory paths in the server property files were updated over WinSCP and RDP.</p>
+    <p class="note">More than 30 file-transfer flows were configured and validated from source to destination, working with the team.</p>
+  </section>
+
+  <section>
+    <p class="label">Case study 3</p>
+    <h2>Checking what an AI tool generates against the reference sheet</h2>
+    <p><span class="lead">The problem.</span> A tool that generates XSLT and mapping specifications from production EDI files produces output that looks plausible. A field mapped to the wrong qualifier still reads correctly until someone compares it with the mapping it was meant to reproduce.</p>
+    <p><span class="lead">What I built.</span> I used production EDI files as input and validated the generated XSLT, merged XSLT and mapping specifications against the expected mapping, comparing generated output field by field with the mapping reference sheet. Defects were logged and retested the same way. I also designed and executed test cases across the dashboard test scenarios, from requirement review through to end-to-end validation.</p>
+    <p class="note">Generated mappings are judged field by field against a written reference rather than by eye, and every defect has a retest behind it.</p>
+  </section>
+
+  <section>
+    <h2>What I work with</h2>
+    <dl class="skills">
+      <dt>EDI</dt>
+      <dd>ANSI X12: 850, 855, 856, 810 and 997, with 853, 861, 804, 805 and 867 reviewed. EDIFACT: ORDERS, ORDRSP, DESADV, INVOIC, PRICAT and SLSRPT. Envelopes ISA/GS/ST and UNB/UNH, qualifiers, acknowledgements, validation.</dd>
+      <dt>IBM Sterling</dt>
+      <dd>B2B Integrator, File Gateway, Map Editor, mailboxes, routing rules, business process tracking and monitoring.</dd>
+      <dt>Managed file transfer</dt>
+      <dd>File Agent, SFTP / FTP / FTPS, source-archive-destination path configuration, file monitoring, WinSCP, FileZilla, RDP.</dd>
+      <dt>Migration</dt>
+      <dd>SAP PI/PO to SAP BTP Integration Suite, MFT workstream.</dd>
+      <dt>Mapping</dt>
+      <dd>Mapping specification and source-to-target analysis: direct, hardcoded, conditional, lookup-based and qualifier-based logic, concatenation, default values.</dd>
+      <dt>Testing</dt>
+      <dd>Test case, scenario and test data design, functional and end-to-end testing, defect logging and retest.</dd>
+      <dt>Data and APIs</dt>
+      <dd>SQL, XML, XSLT, XPath, JSON, REST / SOAP, HTTP/HTTPS at a foundational level. Java fundamentals.</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <p>B.E. Computer Science and Engineering, V.S.B. College of Engineering Technical Campus, Coimbatore, 2019 to 2023. Tamil and English.</p>
+  </section>
+
+  <section>
+    <h2>Get in touch</h2>
+    <div class="contact">
+      <div><span>Email</span><a href="mailto:rasul10rafi@gmail.com">rasul10rafi@gmail.com</a></div>
+      <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/rasul-muthu">linkedin.com/in/rasul-muthu</a></div>
     </div>
   </section>
 
-  <section class="group">
-    <hgroup class="head">
-      <p class="label">Case study 2</p>
-      <h2>Moving file transfers off SAP PI/PO onto BTP</h2>
-    </hgroup>
-    <div class="text">
-      <p class="p"><strong>The problem.</strong> A SAP PI/PO to SAP BTP Integration Suite migration carried a managed file transfer workstream: more than 30 file-transfer flows, each with its own source, archive and destination directories, filename patterns and transfer conditions. The scope was the MFT workstream only, with no SAP development in it.</p>
-      <p class="p"><strong>What I built.</strong> I worked through the migration requirement sheets flow by flow and configured File Agent rules with source, archive and destination paths and the right server script for each one. I set up Sterling Integrator mailboxes and routing rules so migrated files went to the correct destination, and built and validated three transfer patterns: file-to-SFTP, SFTP-to-file and SFTP-to-SFTP. Directory paths in the server property files were updated over WinSCP and RDP.</p>
-      <p class="bar">More than 30 file-transfer flows were configured and validated from source to destination, working with the team.</p>
-    </div>
-  </section>
-
-  <section class="group">
-    <hgroup class="head">
-      <p class="label">Case study 3</p>
-      <h2>Checking what an AI tool generates against the reference sheet</h2>
-    </hgroup>
-    <div class="text">
-      <p class="p"><strong>The problem.</strong> A tool that generates XSLT and mapping specifications from production EDI files produces output that looks plausible. A field mapped to the wrong qualifier still reads correctly until someone compares it with the mapping it was meant to reproduce.</p>
-      <p class="p"><strong>What I built.</strong> I used production EDI files as input and validated the generated XSLT, merged XSLT and mapping specifications against the expected mapping, comparing generated output field by field with the mapping reference sheet. Defects were logged and retested the same way. I also designed and executed test cases across the dashboard test scenarios, from requirement review through to end-to-end validation.</p>
-      <p class="bar">Generated mappings are judged field by field against a written reference rather than by eye, and every defect has a retest behind it.</p>
-    </div>
-  </section>
-
-  <section class="group">
-    <hgroup class="head">
-      <p class="label">Skills</p>
-      <h2>What I work with</h2>
-    </hgroup>
-    <div class="rows">
-      <div class="row"><div class="row-main"><span class="row-label">EDI</span><span class="row-detail">ANSI X12: 850, 855, 856, 810 and 997, with 853, 861, 804, 805 and 867 reviewed. EDIFACT: ORDERS, ORDRSP, DESADV, INVOIC, PRICAT and SLSRPT. Envelopes ISA/GS/ST and UNB/UNH, qualifiers, acknowledgements, validation.</span></div></div>
-      <div class="row"><div class="row-main"><span class="row-label">IBM Sterling</span><span class="row-detail">B2B Integrator, File Gateway, Map Editor, mailboxes, routing rules, business process tracking and monitoring.</span></div></div>
-      <div class="row"><div class="row-main"><span class="row-label">Managed file transfer</span><span class="row-detail">File Agent, SFTP / FTP / FTPS, source-archive-destination path configuration, file monitoring, WinSCP, FileZilla, RDP.</span></div></div>
-      <div class="row"><div class="row-main"><span class="row-label">Migration</span><span class="row-detail">SAP PI/PO to SAP BTP Integration Suite, MFT workstream.</span></div></div>
-      <div class="row"><div class="row-main"><span class="row-label">Mapping</span><span class="row-detail">Mapping specification and source-to-target analysis: direct, hardcoded, conditional, lookup-based and qualifier-based logic, concatenation, default values.</span></div></div>
-      <div class="row"><div class="row-main"><span class="row-label">Testing</span><span class="row-detail">Test case, scenario and test data design, functional and end-to-end testing, defect logging and retest.</span></div></div>
-      <div class="row"><div class="row-main"><span class="row-label">Data and APIs</span><span class="row-detail">SQL, XML, XSLT, XPath, JSON, REST / SOAP, HTTP/HTTPS at a foundational level. Java fundamentals.</span></div></div>
-    </div>
-  </section>
-
-  <section class="group">
-    <hgroup class="head">
-      <h2 class="subhead">Education</h2>
-    </hgroup>
-    <div class="text">
-      <p class="p">B.E. Computer Science and Engineering, V.S.B. College of Engineering Technical Campus, Coimbatore, 2019 to 2023. Tamil and English.</p>
-    </div>
-  </section>
-
-  <section class="group">
-    <hgroup class="head">
-      <p class="label">Contact</p>
-      <h2>Get in touch</h2>
-    </hgroup>
-    <div class="rows">
-      <div class="row"><div class="row-main"><span class="row-label">Email</span><span class="row-detail"><a href="mailto:rasul10rafi@gmail.com">rasul10rafi@gmail.com</a></span></div></div>
-      <div class="row"><div class="row-main"><span class="row-label">LinkedIn</span><span class="row-detail"><a href="https://www.linkedin.com/in/rasul-muthu">linkedin.com/in/rasul-muthu</a></span></div></div>
-    </div>
-  </section>
-
-  <footer class="closing">Updated 30 Dec 2026. Client work is described without client names, partner names or client data.</footer>
+  <footer>Updated 30 Dec 2026. Client work is described without client names, partner names or client data.</footer>
 
 </main>
 </body>
 </html>
+
