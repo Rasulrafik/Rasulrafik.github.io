@@ -1,0 +1,141 @@
+{
+  "as_of": "2026-12-31T00:50:00+05:30",
+  "agents": [
+    {
+      "id": "chief-of-staff",
+      "name": "Jarvis",
+      "role": "Coordinates the other four and gives you one consolidated report.",
+      "cadence": "Always on. Talks to you in app chat, hands work to the agents below, and pulls their results back into one answer.",
+      "accent": "#7aa2f7"
+    },
+    {
+      "id": "career",
+      "name": "Vision",
+      "role": "Job hunt, applications, recruiter mail, pipeline.",
+      "cadence": "Daily: a live role hunt in the morning, Gmail watched through the day, pipeline updated when something moves.",
+      "accent": "#9ece6a"
+    },
+    {
+      "id": "learning",
+      "name": "Edith",
+      "role": "Interview prep, ITX and SFG drills, the answer sheet.",
+      "cadence": "On demand. Fires when an interview lands or you ask for a drill, not on a timer.",
+      "accent": "#e0af68"
+    },
+    {
+      "id": "technical",
+      "name": "Friday",
+      "role": "Portfolio, tools and practice builds.",
+      "cadence": "When there is something to build or fix, and when a portfolio or profile artefact needs a pass.",
+      "accent": "#bb9af7"
+    },
+    {
+      "id": "personal",
+      "name": "Ultron",
+      "role": "Masjid, family, reminders.",
+      "cadence": "When a date is coming up or something needs doing, not before.",
+      "accent": "#7dcfff"
+    }
+  ],
+  "runs": [
+    {
+      "id": "run-20261230-2110-lowes",
+      "agent": "career",
+      "task": "Apply to Lowe's, JR-02625299",
+      "started": "2026-12-30T21:10:00+05:30",
+      "finished": "2026-12-30T21:14:00+05:30",
+      "status": "blocked",
+      "outcome": "Nothing submitted. The requisition is no longer live on Lowe's own Workday site and searching the req id returns no jobs. The listing we worked from was a cached copy from September.",
+      "links": []
+    },
+    {
+      "id": "run-20261230-2116-hunt",
+      "agent": "career",
+      "task": "Live EDI role hunt",
+      "started": "2026-12-30T21:16:00+05:30",
+      "finished": "2026-12-30T21:23:00+05:30",
+      "status": "completed",
+      "outcome": "Seven roles verified live on the employer's own site or ATS, 24 rejected with a reason each. Shortlist delivered; nothing applied to without his go-ahead.",
+      "links": []
+    },
+    {
+      "id": "run-20261230-2128-apps",
+      "agent": "career",
+      "task": "Submit Yash Technologies and Mouser applications",
+      "started": "2026-12-30T21:28:00+05:30",
+      "finished": "2026-12-30T22:02:00+05:30",
+      "status": "completed",
+      "outcome": "Both submitted: Yash Technologies, IBM Sterling Integrator / B2B Developer (req 67447) and Mouser Electronics, EDI Developer (job 31415). Mouser's identity code was read from Gmail and entered inside the ten-minute window.",
+      "links": [
+        {
+          "label": "Yash posting",
+          "url": "https://careers.yash.com/job/Bangalore-IBM-Sterling-Integrator-B2B-Developer-Job-KA/1371825166/"
+        },
+        {
+          "label": "Mouser posting",
+          "url": "https://eabw.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/cx/job/31415"
+        }
+      ]
+    },
+    {
+      "id": "run-20261230-2217-design",
+      "agent": "chief-of-staff",
+      "task": "Dashboard design pass on all four tabs",
+      "started": "2026-12-30T22:17:00+05:30",
+      "finished": "2026-12-30T22:22:00+05:30",
+      "status": "completed",
+      "outcome": "All four tabs restyled: stage colour coding fixed so the text stays readable, status column realigned, column widths set. No data touched.",
+      "links": [
+        {
+          "label": "Dashboard",
+          "url": "https://docs.google.com/spreadsheets/d/1li5-Gt1-avwCqWSwluFdt3m1BO2HehivjxE40JY0D8g/edit?authuser=rasul10rafi%40gmail.com"
+        }
+      ]
+    },
+    {
+      "id": "run-20261230-2306-kpi",
+      "agent": "chief-of-staff",
+      "task": "KPI block and days-since-contact column",
+      "started": "2026-12-30T23:06:00+05:30",
+      "finished": "2026-12-30T23:13:00+05:30",
+      "status": "completed",
+      "outcome": "KPI block, days-since-contact column with amber and red thresholds, and dropdowns added. Flagged that the KPI counted 17 against a running total of 14 instead of forcing the number to match.",
+      "links": [
+        {
+          "label": "Dashboard",
+          "url": "https://docs.google.com/spreadsheets/d/1li5-Gt1-avwCqWSwluFdt3m1BO2HehivjxE40JY0D8g/edit?authuser=rasul10rafi%40gmail.com"
+        }
+      ]
+    },
+    {
+      "id": "run-20261231-0039-tasks",
+      "agent": "chief-of-staff",
+      "task": "Tasks tab added, then trimmed to real actions",
+      "started": "2026-12-31T00:39:00+05:30",
+      "finished": "2026-12-31T00:50:00+05:30",
+      "status": "completed",
+      "outcome": "Tasks tab built with owner, due, status and notes, then cut to the seven rows that need an actual move after he said only real to-dos belong there. Status cells matched across rows; counts re-read 7 open, 3 due today.",
+      "links": [
+        {
+          "label": "Dashboard",
+          "url": "https://docs.google.com/spreadsheets/d/1li5-Gt1-avwCqWSwluFdt3m1BO2HehivjxE40JY0D8g/edit?authuser=rasul10rafi%40gmail.com"
+        }
+      ]
+    },
+    {
+      "id": "run-20261230-1902-pdf",
+      "agent": "technical",
+      "task": "Portfolio PDF whitespace pass",
+      "started": "2026-12-30T19:02:00+05:30",
+      "finished": "2026-12-30T19:09:00+05:30",
+      "status": "completed",
+      "outcome": "Page 1 whitespace tightened and the PDF re-exported in place in Drive, so the link he already had serves the current version.",
+      "links": [
+        {
+          "label": "Portfolio PDF",
+          "url": "https://drive.google.com/file/d/1IacXjXBRTkFfAzIT3OS_jjI-l08hu1bk/view"
+        }
+      ]
+    }
+  ]
+}
