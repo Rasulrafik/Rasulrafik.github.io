@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-31T12:09:03+05:30",
+ "as_of": "2026-12-31T18:11:00+05:30",
  "agents": [
   {
    "id": "chief-of-staff",
@@ -38,6 +38,59 @@
   }
  ],
  "runs": [
+  {
+   "id": "run-20261231-1510-update-the-pipeline-dashboard-after-a",
+   "performed_by": "technical",
+   "reported_by": "chief-of-staff",
+   "task": "Update the pipeline dashboard after a job-application status check",
+   "started": "2026-12-31T15:10:30+05:30",
+   "finished": "2026-12-31T15:20:41+05:30",
+   "status": "completed",
+   "outcome": "Updated the pipeline and Work and Daily logs based on a current application-status check, corrected the source link, and visually checked the exported Work log page. No employer or application-status details included.",
+   "links": [
+    {
+     "label": "Progress Dashboard",
+     "url": "https://docs.google.com/spreadsheets/d/1li5-Gt1-avwCqWSwluFdt3m1BO2HehivjxE40JY0D8g/edit?authuser=rasul10rafi%40gmail.com"
+    }
+   ],
+   "source_agent_id": "agent-01MB267EDMK0Y6V8X6340QGBPN",
+   "source_last_event": "2026-12-31T15:20:41+05:30"
+  },
+  {
+   "id": "run-20261231-1407-add-a-confirmed-edi-practice-item-to",
+   "performed_by": "technical",
+   "reported_by": "chief-of-staff",
+   "task": "Add a confirmed EDI practice item to Tasks",
+   "started": "2026-12-31T14:07:22+05:30",
+   "finished": "2026-12-31T14:09:10+05:30",
+   "status": "completed",
+   "outcome": "Added the confirmed practice item to Tasks and recorded it in the Work and Daily logs. Verified the task summary and the exported pages.",
+   "links": [],
+   "source_agent_id": "agent-01MB267EDMK0Y6V8X6340QGBPN",
+   "source_last_event": "2026-12-31T14:09:10+05:30"
+  },
+  {
+   "id": "run-20261231-1210-update-the-progress-dashboard-logs-for",
+   "performed_by": "technical",
+   "reported_by": "chief-of-staff",
+   "task": "Update the Progress Dashboard logs for two Control Center changes",
+   "started": "2026-12-31T12:10:27+05:30",
+   "finished": "2026-12-31T12:13:11+05:30",
+   "status": "completed",
+   "outcome": "Added separate completed Work log rows for the run-logging/backfill and tester updates, matching Daily log bullets, and extended the Work log filter through rows 35-36. Summary: 29 entries, 7 today, 0 running. The exported pages were visually checked.",
+   "links": [
+    {
+     "label": "Agents dashboard",
+     "url": "https://rasulrafik.github.io/agents/"
+    },
+    {
+     "label": "Progress Dashboard",
+     "url": "https://docs.google.com/spreadsheets/d/1li5-Gt1-avwCqWSwluFdt3m1BO2HehivjxE40JY0D8g/edit?authuser=rasul10rafi%40gmail.com"
+    }
+   ],
+   "source_agent_id": "agent-01MB267EDMK0Y6V8X6340QGBPN",
+   "source_last_event": "2026-12-31T12:13:11+05:30"
+  },
   {
    "id": "run-20261231-1156-end-to-end-test-of-the-agents-control",
    "performed_by": "technical",
@@ -329,7 +382,7 @@
    "agent-01MB4PV2667N1TBR9134B8DMBN",
    "agent-01MB4Q36ED60PQXHZHPTQ92AT"
   ],
-  "last_sync": "2026-12-31T12:09:03+05:30",
+  "last_sync": "2026-12-31T18:11:00+05:30",
   "script": "agents/sync/merge_runs.py",
   "note": "A task agent listed here has been looked at. It is not expected to produce another run, so it is never merged again. Presence here does not mean the run has a row: a cancelled or empty run is reviewed and left off the page."
  }
