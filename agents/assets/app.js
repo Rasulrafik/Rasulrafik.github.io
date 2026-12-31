@@ -161,3 +161,53 @@
         '<p class="empty">Could not load data/runs.json (' + esc(err.message) + ").</p>";
     });
 })();
+
+
+(function () {
+  "use strict";
+
+  var style = document.createElement("style");
+  style.textContent = [
+    ".outcome{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}",
+    ".outcome.is-expanded{display:block;-webkit-line-clamp:unset;line-clamp:unset;overflow:visible}",
+    ".outcome-toggle{display:inline-block;margin-top:5px;padding:0;border:0;border-bottom:1px solid #2c4472;background:none;color:#a8c7ff;font:inherit;font-size:12.5px;line-height:1.5;cursor:pointer}",
+    ".outcome-toggle:hover{color:#cfe0ff}",
+    ".outcome-toggle:focus-visible{outline:2px solid #7aa2f7;outline-offset:2px;border-radius:2px}"
+  ].join("");
+  document.head.appendChild(style);
+
+  function updateOutcomeToggles() {
+    document.querySelectorAll(".outcome").forEach(function (outcome) {
+      var toggle = outcome.nextElementSibling;
+      if (toggle && toggle.classList.contains("outcome-toggle")) {
+        toggle.hidden = !outcome.classList.contains("is-expanded") && outcome.scrollHeight <= outcome.clientHeight + 1;
+        return;
+      }
+      if (outcome.scrollHeight <= outcome.clientHeight + 1) return;
+
+      toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "outcome-toggle";
+      toggle.textContent = "See more";
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.addEventListener("click", function () {
+        var expanded = toggle.getAttribute("aria-expanded") === "true";
+        outcome.classList.toggle("is-expanded", !expanded);
+        toggle.setAttribute("aria-expanded", String(!expanded));
+        toggle.textContent = expanded ? "See more" : "See less";
+      });
+      outcome.insertAdjacentElement("afterend", toggle);
+    });
+  }
+
+  var observer = new MutationObserver(updateOutcomeToggles);
+  document.querySelectorAll("#run-table tbody, #panel-table tbody").forEach(function (tbody) {
+    observer.observe(tbody, { childList: true, subtree: true });
+  });
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", updateOutcomeToggles, { once: true });
+  } else {
+    updateOutcomeToggles();
+  }
+  window.addEventListener("resize", updateOutcomeToggles);
+})();
