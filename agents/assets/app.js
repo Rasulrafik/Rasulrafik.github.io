@@ -168,8 +168,8 @@
 
   var style = document.createElement("style");
   style.textContent = [
-    ".outcome{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}",
-    ".outcome.is-expanded{display:block;-webkit-line-clamp:unset;line-clamp:unset;overflow:visible}",
+    "td .outcome{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}",
+    "td .outcome.is-expanded{display:block;-webkit-line-clamp:unset;line-clamp:unset;overflow:visible}",
     ".outcome-toggle{display:inline-block;margin-top:5px;padding:0;border:0;border-bottom:1px solid #2c4472;background:none;color:#a8c7ff;font:inherit;font-size:12.5px;line-height:1.5;cursor:pointer}",
     ".outcome-toggle:hover{color:#cfe0ff}",
     ".outcome-toggle:focus-visible{outline:2px solid #7aa2f7;outline-offset:2px;border-radius:2px}"
