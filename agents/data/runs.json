@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-31T06:02:10+05:30",
+  "as_of": "2026-12-31T06:05:36+05:30",
   "agents": [
     {
       "id": "chief-of-staff",
@@ -46,8 +46,7 @@
       "status": "blocked",
       "outcome": "Nothing submitted. The requisition is no longer live on Lowe's own Workday site and searching the req id returns no jobs. The listing we worked from was a cached copy from September.",
       "links": [],
-      "performed_by": "career",
-      "agent": "career"
+      "performed_by": "career"
     },
     {
       "id": "run-20261230-2116-hunt",
@@ -57,8 +56,7 @@
       "status": "completed",
       "outcome": "Seven roles verified live on the employer's own site or ATS, 24 rejected with a reason each. Shortlist delivered; nothing applied to without his go-ahead.",
       "links": [],
-      "performed_by": "career",
-      "agent": "career"
+      "performed_by": "career"
     },
     {
       "id": "run-20261230-2128-apps",
@@ -77,8 +75,7 @@
           "url": "https://eabw.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/cx/job/31415"
         }
       ],
-      "performed_by": "career",
-      "agent": "career"
+      "performed_by": "career"
     },
     {
       "id": "run-20261230-2217-design",
@@ -94,8 +91,7 @@
         }
       ],
       "performed_by": "technical",
-      "reported_by": "chief-of-staff",
-      "agent": "technical"
+      "reported_by": "chief-of-staff"
     },
     {
       "id": "run-20261230-2306-kpi",
@@ -111,8 +107,7 @@
         }
       ],
       "performed_by": "technical",
-      "reported_by": "chief-of-staff",
-      "agent": "technical"
+      "reported_by": "chief-of-staff"
     },
     {
       "id": "run-20261231-0039-tasks",
@@ -128,8 +123,7 @@
         }
       ],
       "performed_by": "technical",
-      "reported_by": "chief-of-staff",
-      "agent": "technical"
+      "reported_by": "chief-of-staff"
     },
     {
       "id": "run-20261230-1902-pdf",
@@ -144,8 +138,7 @@
           "url": "https://drive.google.com/file/d/1IacXjXBRTkFfAzIT3OS_jjI-l08hu1bk/view"
         }
       ],
-      "performed_by": "technical",
-      "agent": "technical"
+      "performed_by": "technical"
     },
     {
       "id": "run-20261231-0513-agents-control-center",
@@ -161,8 +154,7 @@
           "label": "Agents dashboard",
           "url": "https://rasulrafik.github.io/agents/"
         }
-      ],
-      "agent": "technical"
+      ]
     },
     {
       "id": "run-20261231-0536-dashboard-shortcut",
@@ -173,8 +165,7 @@
       "finished": "2026-12-31T05:37:50+05:30",
       "status": "completed",
       "outcome": "Placed a clickable dashboard link in the Tasks header and verified the summary formulas and table position were unchanged.",
-      "links": [],
-      "agent": "technical"
+      "links": []
     },
     {
       "id": "run-20261231-0538-tasks-header",
@@ -185,8 +176,7 @@
       "finished": "2026-12-31T05:42:15+05:30",
       "status": "completed",
       "outcome": "Built a compact summary strip, removed empty banding below data on Tasks, Work log and Daily log, and aligned status chips across tabs. Verified task data and summary formulas stayed unchanged.",
-      "links": [],
-      "agent": "technical"
+      "links": []
     },
     {
       "id": "run-20261231-0543-outcome-clamp",
@@ -202,8 +192,7 @@
           "label": "Agents dashboard",
           "url": "https://rasulrafik.github.io/agents/"
         }
-      ],
-      "agent": "technical"
+      ]
     },
     {
       "id": "run-20261231-0550-hourly-refresh",
@@ -214,8 +203,7 @@
       "finished": "2026-12-31T05:50:16+05:30",
       "status": "completed",
       "outcome": "Set the dashboard refresh to hourly. Quiet runs make no sheet changes or notifications; the existing 9pm summary stays unchanged.",
-      "links": [],
-      "agent": "technical"
+      "links": []
     }
   ]
 }
