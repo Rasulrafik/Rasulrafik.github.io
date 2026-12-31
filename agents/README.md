@@ -52,11 +52,12 @@ The script skips a candidate whose agent and end time are already on a record, o
 ### Out of scope
 
 - A run in progress. The page never shows one.
+- Routine hourly refresh cycles from the standing Dashboard refresh agent. These are maintenance checks, not reportable runs.
 - A cancelled run or a run that ended without reporting back.
 
 ### Dashboard refresh attribution
 
-The standing Dashboard refresh agent is assigned to Friday (`technical`). Record every completed run from that agent, including routine checks and one-off technical updates to the dashboard, sheet, or Tasks tab. Do not record a cancelled or unreported cycle.
+One-off work from the standing Dashboard refresh agent, including updates to the dashboard, sheet, or Tasks tab, is assigned to Friday (`technical`) and should be recorded when completed and reported. Routine hourly refresh cycles remain excluded.
 
 ## Recording a run by hand
 
