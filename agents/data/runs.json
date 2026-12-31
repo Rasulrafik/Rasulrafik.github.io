@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-31T11:33:59+05:30",
+ "as_of": "2026-12-31T11:44:59+05:30",
  "agents": [
   {
    "id": "chief-of-staff",
@@ -38,6 +38,28 @@
   }
  ],
  "runs": [
+  {
+   "id": "run-20261231-1130-set-up-automatic-agents-run-logging-and",
+   "performed_by": null,
+   "reported_by": "chief-of-staff",
+   "task": "Set up automatic Agents run logging and backfill",
+   "started": "2026-12-31T11:30:50+05:30",
+   "finished": "2026-12-31T11:41:05+05:30",
+   "status": "completed",
+   "outcome": "Added the run-merge script and sync instructions; backfilled four missing rows, including Edith's hands-on practice. Verified the merge is idempotent and the live page shows 16 runs.",
+   "links": [
+    {
+     "label": "Agents dashboard",
+     "url": "https://rasulrafik.github.io/agents/"
+    },
+    {
+     "label": "Run merge script",
+     "url": "https://github.com/Rasulrafik/Rasulrafik.github.io/blob/main/agents/sync/merge_runs.py"
+    }
+   ],
+   "source_agent_id": "agent-01MB5AZMTQEAVYJP7A1M5NK094",
+   "source_last_event": "2026-12-31T11:41:05+05:30"
+  },
   {
    "id": "run-20261231-0714-keep-the-agents-page-out-of-search",
    "performed_by": "technical",
@@ -289,7 +311,7 @@
    "agent-01MB4PV2667N1TBR9134B8DMBN",
    "agent-01MB4Q36ED60PQXHZHPTQ92AT"
   ],
-  "last_sync": "2026-12-31T11:33:59+05:30",
+  "last_sync": "2026-12-31T11:44:59+05:30",
   "script": "agents/sync/merge_runs.py",
   "note": "A task agent listed here has been looked at. It is not expected to produce another run, so it is never merged again. Presence here does not mean the run has a row: a cancelled or empty run is reviewed and left off the page."
  }
