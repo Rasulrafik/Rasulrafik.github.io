@@ -1,209 +1,296 @@
 {
-  "as_of": "2026-12-31T06:05:36+05:30",
-  "agents": [
+ "as_of": "2026-12-31T11:33:59+05:30",
+ "agents": [
+  {
+   "id": "chief-of-staff",
+   "name": "Jarvis",
+   "role": "Coordinates the other four and gives you one consolidated report.",
+   "cadence": "Always on. Talks to you in app chat, hands work to the agents below, and pulls their results back into one answer.",
+   "accent": "#7aa2f7"
+  },
+  {
+   "id": "career",
+   "name": "Vision",
+   "role": "Job hunt, applications, recruiter mail, pipeline.",
+   "cadence": "Daily: a live role hunt in the morning, Gmail watched through the day, pipeline updated when something moves.",
+   "accent": "#9ece6a"
+  },
+  {
+   "id": "learning",
+   "name": "Edith",
+   "role": "Interview prep, ITX and SFG drills, the answer sheet.",
+   "cadence": "On demand. Fires when an interview lands or you ask for a drill, not on a timer.",
+   "accent": "#e0af68"
+  },
+  {
+   "id": "technical",
+   "name": "Friday",
+   "role": "Portfolio, tools and practice builds.",
+   "cadence": "When there is something to build or fix, and when a portfolio or profile artefact needs a pass.",
+   "accent": "#bb9af7"
+  },
+  {
+   "id": "personal",
+   "name": "Ultron",
+   "role": "Masjid, family, reminders.",
+   "cadence": "When a date is coming up or something needs doing, not before.",
+   "accent": "#7dcfff"
+  }
+ ],
+ "runs": [
+  {
+   "id": "run-20261231-0714-keep-the-agents-page-out-of-search",
+   "performed_by": "technical",
+   "reported_by": "chief-of-staff",
+   "task": "Keep the Agents page out of search results",
+   "started": "2026-12-31T07:14:44+05:30",
+   "finished": "2026-12-31T07:20:05+05:30",
+   "status": "completed",
+   "outcome": "Added a noindex, nofollow robots tag to the Agents page and a root robots.txt that disallows /agents/ and nothing else. Both were verified on the live URLs, and the portfolio at the root is byte-for-byte unchanged.",
+   "links": [
     {
-      "id": "chief-of-staff",
-      "name": "Jarvis",
-      "role": "Coordinates the other four and gives you one consolidated report.",
-      "cadence": "Always on. Talks to you in app chat, hands work to the agents below, and pulls their results back into one answer.",
-      "accent": "#7aa2f7"
-    },
-    {
-      "id": "career",
-      "name": "Vision",
-      "role": "Job hunt, applications, recruiter mail, pipeline.",
-      "cadence": "Daily: a live role hunt in the morning, Gmail watched through the day, pipeline updated when something moves.",
-      "accent": "#9ece6a"
-    },
-    {
-      "id": "learning",
-      "name": "Edith",
-      "role": "Interview prep, ITX and SFG drills, the answer sheet.",
-      "cadence": "On demand. Fires when an interview lands or you ask for a drill, not on a timer.",
-      "accent": "#e0af68"
-    },
-    {
-      "id": "technical",
-      "name": "Friday",
-      "role": "Portfolio, tools and practice builds.",
-      "cadence": "When there is something to build or fix, and when a portfolio or profile artefact needs a pass.",
-      "accent": "#bb9af7"
-    },
-    {
-      "id": "personal",
-      "name": "Ultron",
-      "role": "Masjid, family, reminders.",
-      "cadence": "When a date is coming up or something needs doing, not before.",
-      "accent": "#7dcfff"
+     "label": "Agents dashboard",
+     "url": "https://rasulrafik.github.io/agents/"
     }
+   ],
+   "source_agent_id": "agent-01MB4WAPPQW1B19JVMWPVE1YPV",
+   "source_last_event": "2026-12-31T07:20:05+05:30"
+  },
+  {
+   "id": "run-20261231-0555-correct-run-attribution-and-add-the",
+   "performed_by": "technical",
+   "reported_by": "chief-of-staff",
+   "task": "Correct run attribution and add the missing runs",
+   "started": "2026-12-31T05:55:32+05:30",
+   "finished": "2026-12-31T06:15:59+05:30",
+   "status": "completed",
+   "outcome": "Three rows credited to Jarvis were recredited to Friday, and five missing runs were added, for 12 records in all. The page now reads performed_by only and shows Unattributed rather than guessing, and it loads a versioned script so the old cached one cannot serve stale data. Verified on the live page.",
+   "links": [
+    {
+     "label": "Agents dashboard",
+     "url": "https://rasulrafik.github.io/agents/"
+    }
+   ],
+   "source_agent_id": "agent-01MB4QSNTMSTGWR4FPRVXPYSAW",
+   "source_last_event": "2026-12-31T06:15:59+05:30"
+  },
+  {
+   "id": "run-20261231-0612-hands-on-edi-practice-four-sitting-plan",
+   "performed_by": "learning",
+   "reported_by": "chief-of-staff",
+   "task": "Hands-on EDI practice: four-sitting plan and Exercise 1",
+   "started": "2026-12-31T06:12:18+05:30",
+   "finished": "2026-12-31T06:15:56+05:30",
+   "status": "completed",
+   "outcome": "Built a four-sitting practice plan with the first exercise finished end to end: hand-write the 850-to-order map in XSLT, about 90 minutes, PowerShell only, nothing to install. The reference map was run against the sample file with a real XSLT processor and matches the target exactly. Sittings two to four are laid out on the page, not built.",
+   "links": [
+    {
+     "label": "Hands-on practice",
+     "url": "https://files.instinct.com/n15ojtb3tjxx-hands-on-1-build-the-850"
+    }
+   ],
+   "source_agent_id": "agent-01MB4RRBY9RGBGAR2SMNX5YH30",
+   "source_last_event": "2026-12-31T06:15:56+05:30"
+  },
+  {
+   "id": "run-20261231-0543-outcome-clamp",
+   "performed_by": "technical",
+   "reported_by": "chief-of-staff",
+   "task": "Added See more controls to run outcomes",
+   "started": "2026-12-31T05:43:15+05:30",
+   "finished": "2026-12-31T05:51:03+05:30",
+   "status": "completed",
+   "outcome": "Clamped long outcomes to two lines with an in-place See more/See less control. Fixed CSS specificity after the first live test, then verified the live deployment and expand/collapse behavior.",
+   "links": [
+    {
+     "label": "Agents dashboard",
+     "url": "https://rasulrafik.github.io/agents/"
+    }
+   ]
+  },
+  {
+   "id": "run-20261231-0550-hourly-refresh",
+   "performed_by": "technical",
+   "reported_by": "chief-of-staff",
+   "task": "Switched dashboard refresh to hourly",
+   "started": "2026-12-31T05:49:55+05:30",
+   "finished": "2026-12-31T05:50:16+05:30",
+   "status": "completed",
+   "outcome": "Set the dashboard refresh to hourly. Quiet runs make no sheet changes or notifications; the existing 9pm summary stays unchanged.",
+   "links": []
+  },
+  {
+   "id": "run-20261231-0538-tasks-header",
+   "performed_by": "technical",
+   "reported_by": "chief-of-staff",
+   "task": "Refined the Tasks tab header and dashboard styling",
+   "started": "2026-12-31T05:38:48+05:30",
+   "finished": "2026-12-31T05:42:15+05:30",
+   "status": "completed",
+   "outcome": "Built a compact summary strip, removed empty banding below data on Tasks, Work log and Daily log, and aligned status chips across tabs. Verified task data and summary formulas stayed unchanged.",
+   "links": []
+  },
+  {
+   "id": "run-20261231-0536-dashboard-shortcut",
+   "performed_by": "technical",
+   "reported_by": "chief-of-staff",
+   "task": "Added a dashboard shortcut to the Tasks tab",
+   "started": "2026-12-31T05:36:38+05:30",
+   "finished": "2026-12-31T05:37:50+05:30",
+   "status": "completed",
+   "outcome": "Placed a clickable dashboard link in the Tasks header and verified the summary formulas and table position were unchanged.",
+   "links": []
+  },
+  {
+   "id": "run-20261231-0513-agents-control-center",
+   "performed_by": "technical",
+   "reported_by": "chief-of-staff",
+   "task": "Agents control center built and published",
+   "started": "2026-12-31T05:13:03+05:30",
+   "finished": "2026-12-31T05:25:16+05:30",
+   "status": "completed",
+   "outcome": "Published a five-agent run-history page, then verified its cards, detail views, and live data render correctly.",
+   "links": [
+    {
+     "label": "Agents dashboard",
+     "url": "https://rasulrafik.github.io/agents/"
+    }
+   ]
+  },
+  {
+   "id": "run-20261231-0039-tasks",
+   "task": "Tasks tab added, then trimmed to real actions",
+   "started": "2026-12-31T00:39:00+05:30",
+   "finished": "2026-12-31T00:50:00+05:30",
+   "status": "completed",
+   "outcome": "Tasks tab built with owner, due, status and notes, then cut to the seven rows that need an actual move after he said only real to-dos belong there. Status cells matched across rows; counts re-read 7 open, 3 due today.",
+   "links": [
+    {
+     "label": "Dashboard",
+     "url": "https://docs.google.com/spreadsheets/d/1li5-Gt1-avwCqWSwluFdt3m1BO2HehivjxE40JY0D8g/edit?authuser=rasul10rafi%40gmail.com"
+    }
+   ],
+   "performed_by": "technical",
+   "reported_by": "chief-of-staff"
+  },
+  {
+   "id": "run-20261230-2306-kpi",
+   "task": "KPI block and days-since-contact column",
+   "started": "2026-12-30T23:06:00+05:30",
+   "finished": "2026-12-30T23:13:00+05:30",
+   "status": "completed",
+   "outcome": "KPI block, days-since-contact column with amber and red thresholds, and dropdowns added. Flagged that the KPI counted 17 against a running total of 14 instead of forcing the number to match.",
+   "links": [
+    {
+     "label": "Dashboard",
+     "url": "https://docs.google.com/spreadsheets/d/1li5-Gt1-avwCqWSwluFdt3m1BO2HehivjxE40JY0D8g/edit?authuser=rasul10rafi%40gmail.com"
+    }
+   ],
+   "performed_by": "technical",
+   "reported_by": "chief-of-staff"
+  },
+  {
+   "id": "run-20261230-2217-design",
+   "task": "Dashboard design pass on all four tabs",
+   "started": "2026-12-30T22:17:00+05:30",
+   "finished": "2026-12-30T22:22:00+05:30",
+   "status": "completed",
+   "outcome": "All four tabs restyled: stage colour coding fixed so the text stays readable, status column realigned, column widths set. No data touched.",
+   "links": [
+    {
+     "label": "Dashboard",
+     "url": "https://docs.google.com/spreadsheets/d/1li5-Gt1-avwCqWSwluFdt3m1BO2HehivjxE40JY0D8g/edit?authuser=rasul10rafi%40gmail.com"
+    }
+   ],
+   "performed_by": "technical",
+   "reported_by": "chief-of-staff"
+  },
+  {
+   "id": "run-20261230-2128-apps",
+   "task": "Submit Yash Technologies and Mouser applications",
+   "started": "2026-12-30T21:28:00+05:30",
+   "finished": "2026-12-30T22:02:00+05:30",
+   "status": "completed",
+   "outcome": "Both submitted: Yash Technologies, IBM Sterling Integrator / B2B Developer (req 67447) and Mouser Electronics, EDI Developer (job 31415). Mouser's identity code was read from Gmail and entered inside the ten-minute window.",
+   "links": [
+    {
+     "label": "Yash posting",
+     "url": "https://careers.yash.com/job/Bangalore-IBM-Sterling-Integrator-B2B-Developer-Job-KA/1371825166/"
+    },
+    {
+     "label": "Mouser posting",
+     "url": "https://eabw.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/cx/job/31415"
+    }
+   ],
+   "performed_by": "career"
+  },
+  {
+   "id": "run-20261230-2128-read-on-three-roles-cargill-optum-blue",
+   "performed_by": "career",
+   "reported_by": "chief-of-staff",
+   "task": "Read on three roles: Cargill, Optum, Blue Yonder",
+   "started": "2026-12-30T21:28:19+05:30",
+   "finished": "2026-12-30T21:28:51+05:30",
+   "status": "completed",
+   "outcome": "All three postings re-checked live with their requisition numbers and posted dates. Optum's Sterling Integrator admin role is the closest to what he actually does but it is Hyderabad only; Cargill is a stretch on years and on the Boomi and GXS platforms; Blue Yonder's EDI support role reads as a step down in level and pay. No salary is published for any of the three, so every figure came from a labelled third-party estimate.",
+   "links": [],
+   "source_agent_id": "agent-01MB3TRY1ZS4C09FZFNH818TVZ",
+   "source_last_event": "2026-12-30T21:28:51+05:30"
+  },
+  {
+   "id": "run-20261230-2116-hunt",
+   "task": "Live EDI role hunt",
+   "started": "2026-12-30T21:16:00+05:30",
+   "finished": "2026-12-30T21:23:00+05:30",
+   "status": "completed",
+   "outcome": "Seven roles verified live on the employer's own site or ATS, 24 rejected with a reason each. Shortlist delivered; nothing applied to without his go-ahead.",
+   "links": [],
+   "performed_by": "career"
+  },
+  {
+   "id": "run-20261230-2110-lowes",
+   "task": "Apply to Lowe's, JR-02625299",
+   "started": "2026-12-30T21:10:00+05:30",
+   "finished": "2026-12-30T21:14:00+05:30",
+   "status": "blocked",
+   "outcome": "Nothing submitted. The requisition is no longer live on Lowe's own Workday site and searching the req id returns no jobs. The listing we worked from was a cached copy from September.",
+   "links": [],
+   "performed_by": "career"
+  },
+  {
+   "id": "run-20261230-1902-pdf",
+   "task": "Portfolio PDF whitespace pass",
+   "started": "2026-12-30T19:02:00+05:30",
+   "finished": "2026-12-30T19:09:00+05:30",
+   "status": "completed",
+   "outcome": "Page 1 whitespace tightened and the PDF re-exported in place in Drive, so the link he already had serves the current version.",
+   "links": [
+    {
+     "label": "Portfolio PDF",
+     "url": "https://drive.google.com/file/d/1IacXjXBRTkFfAzIT3OS_jjI-l08hu1bk/view"
+    }
+   ],
+   "performed_by": "technical"
+  }
+ ],
+ "sync": {
+  "reviewed_agent_ids": [
+   "agent-01MB3KHBN3GQY4FHZQDFNKNBS2",
+   "agent-01MB3JDCYWNNTBCMZMQWRRTSF7",
+   "agent-01MB3SQN2N8Z19YCRDT943S3P3",
+   "agent-01MB3T2J1GHCWDSWEPNF3CVTJ4",
+   "agent-01MB3TRWZWXZW9PHRN0DPW1PNF",
+   "agent-01MB3XJT9WXGQD8H1N22FTTA5X",
+   "agent-01MB40CYJKYY37567XJWFWDZNE",
+   "agent-01MB45P94KW7SFAJ8ZHCJQF2R7",
+   "agent-01MB463Z54VRWN3TG8CZ0GZW69",
+   "agent-01MB4NBX7T542529BXWNXJYNX4",
+   "agent-01MB4PQ34SHZQ861P16DW58W41",
+   "agent-01MB4PV2667N1TBR9134B8DMBN",
+   "agent-01MB4Q36ED60PQXHZHPTQ92AT"
   ],
-  "runs": [
-    {
-      "id": "run-20261230-2110-lowes",
-      "task": "Apply to Lowe's, JR-02625299",
-      "started": "2026-12-30T21:10:00+05:30",
-      "finished": "2026-12-30T21:14:00+05:30",
-      "status": "blocked",
-      "outcome": "Nothing submitted. The requisition is no longer live on Lowe's own Workday site and searching the req id returns no jobs. The listing we worked from was a cached copy from September.",
-      "links": [],
-      "performed_by": "career"
-    },
-    {
-      "id": "run-20261230-2116-hunt",
-      "task": "Live EDI role hunt",
-      "started": "2026-12-30T21:16:00+05:30",
-      "finished": "2026-12-30T21:23:00+05:30",
-      "status": "completed",
-      "outcome": "Seven roles verified live on the employer's own site or ATS, 24 rejected with a reason each. Shortlist delivered; nothing applied to without his go-ahead.",
-      "links": [],
-      "performed_by": "career"
-    },
-    {
-      "id": "run-20261230-2128-apps",
-      "task": "Submit Yash Technologies and Mouser applications",
-      "started": "2026-12-30T21:28:00+05:30",
-      "finished": "2026-12-30T22:02:00+05:30",
-      "status": "completed",
-      "outcome": "Both submitted: Yash Technologies, IBM Sterling Integrator / B2B Developer (req 67447) and Mouser Electronics, EDI Developer (job 31415). Mouser's identity code was read from Gmail and entered inside the ten-minute window.",
-      "links": [
-        {
-          "label": "Yash posting",
-          "url": "https://careers.yash.com/job/Bangalore-IBM-Sterling-Integrator-B2B-Developer-Job-KA/1371825166/"
-        },
-        {
-          "label": "Mouser posting",
-          "url": "https://eabw.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/cx/job/31415"
-        }
-      ],
-      "performed_by": "career"
-    },
-    {
-      "id": "run-20261230-2217-design",
-      "task": "Dashboard design pass on all four tabs",
-      "started": "2026-12-30T22:17:00+05:30",
-      "finished": "2026-12-30T22:22:00+05:30",
-      "status": "completed",
-      "outcome": "All four tabs restyled: stage colour coding fixed so the text stays readable, status column realigned, column widths set. No data touched.",
-      "links": [
-        {
-          "label": "Dashboard",
-          "url": "https://docs.google.com/spreadsheets/d/1li5-Gt1-avwCqWSwluFdt3m1BO2HehivjxE40JY0D8g/edit?authuser=rasul10rafi%40gmail.com"
-        }
-      ],
-      "performed_by": "technical",
-      "reported_by": "chief-of-staff"
-    },
-    {
-      "id": "run-20261230-2306-kpi",
-      "task": "KPI block and days-since-contact column",
-      "started": "2026-12-30T23:06:00+05:30",
-      "finished": "2026-12-30T23:13:00+05:30",
-      "status": "completed",
-      "outcome": "KPI block, days-since-contact column with amber and red thresholds, and dropdowns added. Flagged that the KPI counted 17 against a running total of 14 instead of forcing the number to match.",
-      "links": [
-        {
-          "label": "Dashboard",
-          "url": "https://docs.google.com/spreadsheets/d/1li5-Gt1-avwCqWSwluFdt3m1BO2HehivjxE40JY0D8g/edit?authuser=rasul10rafi%40gmail.com"
-        }
-      ],
-      "performed_by": "technical",
-      "reported_by": "chief-of-staff"
-    },
-    {
-      "id": "run-20261231-0039-tasks",
-      "task": "Tasks tab added, then trimmed to real actions",
-      "started": "2026-12-31T00:39:00+05:30",
-      "finished": "2026-12-31T00:50:00+05:30",
-      "status": "completed",
-      "outcome": "Tasks tab built with owner, due, status and notes, then cut to the seven rows that need an actual move after he said only real to-dos belong there. Status cells matched across rows; counts re-read 7 open, 3 due today.",
-      "links": [
-        {
-          "label": "Dashboard",
-          "url": "https://docs.google.com/spreadsheets/d/1li5-Gt1-avwCqWSwluFdt3m1BO2HehivjxE40JY0D8g/edit?authuser=rasul10rafi%40gmail.com"
-        }
-      ],
-      "performed_by": "technical",
-      "reported_by": "chief-of-staff"
-    },
-    {
-      "id": "run-20261230-1902-pdf",
-      "task": "Portfolio PDF whitespace pass",
-      "started": "2026-12-30T19:02:00+05:30",
-      "finished": "2026-12-30T19:09:00+05:30",
-      "status": "completed",
-      "outcome": "Page 1 whitespace tightened and the PDF re-exported in place in Drive, so the link he already had serves the current version.",
-      "links": [
-        {
-          "label": "Portfolio PDF",
-          "url": "https://drive.google.com/file/d/1IacXjXBRTkFfAzIT3OS_jjI-l08hu1bk/view"
-        }
-      ],
-      "performed_by": "technical"
-    },
-    {
-      "id": "run-20261231-0513-agents-control-center",
-      "performed_by": "technical",
-      "reported_by": "chief-of-staff",
-      "task": "Agents control center built and published",
-      "started": "2026-12-31T05:13:03+05:30",
-      "finished": "2026-12-31T05:25:16+05:30",
-      "status": "completed",
-      "outcome": "Published a five-agent run-history page, then verified its cards, detail views, and live data render correctly.",
-      "links": [
-        {
-          "label": "Agents dashboard",
-          "url": "https://rasulrafik.github.io/agents/"
-        }
-      ]
-    },
-    {
-      "id": "run-20261231-0536-dashboard-shortcut",
-      "performed_by": "technical",
-      "reported_by": "chief-of-staff",
-      "task": "Added a dashboard shortcut to the Tasks tab",
-      "started": "2026-12-31T05:36:38+05:30",
-      "finished": "2026-12-31T05:37:50+05:30",
-      "status": "completed",
-      "outcome": "Placed a clickable dashboard link in the Tasks header and verified the summary formulas and table position were unchanged.",
-      "links": []
-    },
-    {
-      "id": "run-20261231-0538-tasks-header",
-      "performed_by": "technical",
-      "reported_by": "chief-of-staff",
-      "task": "Refined the Tasks tab header and dashboard styling",
-      "started": "2026-12-31T05:38:48+05:30",
-      "finished": "2026-12-31T05:42:15+05:30",
-      "status": "completed",
-      "outcome": "Built a compact summary strip, removed empty banding below data on Tasks, Work log and Daily log, and aligned status chips across tabs. Verified task data and summary formulas stayed unchanged.",
-      "links": []
-    },
-    {
-      "id": "run-20261231-0543-outcome-clamp",
-      "performed_by": "technical",
-      "reported_by": "chief-of-staff",
-      "task": "Added See more controls to run outcomes",
-      "started": "2026-12-31T05:43:15+05:30",
-      "finished": "2026-12-31T05:51:03+05:30",
-      "status": "completed",
-      "outcome": "Clamped long outcomes to two lines with an in-place See more/See less control. Fixed CSS specificity after the first live test, then verified the live deployment and expand/collapse behavior.",
-      "links": [
-        {
-          "label": "Agents dashboard",
-          "url": "https://rasulrafik.github.io/agents/"
-        }
-      ]
-    },
-    {
-      "id": "run-20261231-0550-hourly-refresh",
-      "performed_by": "technical",
-      "reported_by": "chief-of-staff",
-      "task": "Switched dashboard refresh to hourly",
-      "started": "2026-12-31T05:49:55+05:30",
-      "finished": "2026-12-31T05:50:16+05:30",
-      "status": "completed",
-      "outcome": "Set the dashboard refresh to hourly. Quiet runs make no sheet changes or notifications; the existing 9pm summary stays unchanged.",
-      "links": []
-    }
-  ]
+  "last_sync": "2026-12-31T11:33:59+05:30",
+  "script": "agents/sync/merge_runs.py",
+  "note": "A task agent listed here has been looked at. It is not expected to produce another run, so it is never merged again. Presence here does not mean the run has a row: a cancelled or empty run is reviewed and left off the page."
+ }
 }
