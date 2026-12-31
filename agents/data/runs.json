@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-31T18:26:00+05:30",
+ "as_of": "2027-01-01T00:12:21+05:30",
  "agents": [
   {
    "id": "chief-of-staff",
@@ -38,6 +38,32 @@
   }
  ],
  "runs": [
+  {
+   "id": "run-20261231-2215-fix-downloads-for-the-edi-practice",
+   "performed_by": "learning",
+   "reported_by": "chief-of-staff",
+   "task": "Fix downloads for the EDI practice materials",
+   "started": "2026-12-31T22:15:09+05:30",
+   "finished": "2026-12-31T22:15:34+05:30",
+   "status": "completed",
+   "outcome": "A ZIP and text fallbacks were added for the download problem and verified.",
+   "links": [],
+   "source_agent_id": "agent-01MB6FVCTG9H0PWZY41Z69XNZX",
+   "source_last_event": "2026-12-31T22:15:34+05:30"
+  },
+  {
+   "id": "run-20261231-2205-upload-the-edi-practice-materials-to-the",
+   "performed_by": "learning",
+   "reported_by": "chief-of-staff",
+   "task": "Upload the EDI practice materials to the private folder",
+   "started": "2026-12-31T22:05:58+05:30",
+   "finished": "2026-12-31T22:06:29+05:30",
+   "status": "completed",
+   "outcome": "The private EDI practice folder was populated and verified.",
+   "links": [],
+   "source_agent_id": "agent-01MB6FAJHTFYCERK6SJFEW6PNY",
+   "source_last_event": "2026-12-31T22:06:29+05:30"
+  },
   {
    "id": "run-20261231-1407-add-a-confirmed-edi-practice-item-to",
    "performed_by": "technical",
@@ -342,7 +368,7 @@
    "agent-01MB4PV2667N1TBR9134B8DMBN",
    "agent-01MB4Q36ED60PQXHZHPTQ92AT"
   ],
-  "last_sync": "2026-12-31T18:26:00+05:30",
+  "last_sync": "2027-01-01T00:12:21+05:30",
   "script": "agents/sync/merge_runs.py",
   "note": "A task agent listed here has been looked at. It is not expected to produce another run, so it is never merged again. Presence here does not mean the run has a row: a cancelled or empty run is reviewed and left off the page."
  }
