@@ -18,7 +18,9 @@
   }
 
   function duration(a, b) {
-    var mins = Math.max(0, Math.round((new Date(b) - new Date(a)) / 60000));
+    var rawMins = Math.max(0, (new Date(b) - new Date(a)) / 60000);
+    var mins = Math.round(rawMins);
+    if (rawMins > 0 && mins === 0) return "under 1 min";
     if (mins < 60) return mins + " min";
     var h = Math.floor(mins / 60), m = mins % 60;
     return h + " hr" + (m ? " " + m + " min" : "");
@@ -41,7 +43,7 @@
   }
 
   function runsFor(data, id) {
-    return data.runs.filter(function (r) { return r.agent === id; })
+    return data.runs.filter(function (r) { return r.performed_by === id; })
       .sort(function (a, b) { return new Date(b.finished) - new Date(a.finished); });
   }
 
@@ -71,7 +73,7 @@
 
     var all = data.runs.slice().sort(function (a, b) { return new Date(b.finished) - new Date(a.finished); });
     tbody.innerHTML = all.map(function (r) {
-      var a = byId[r.agent] || { name: r.agent, accent: "#7aa2f7" };
+      var a = byId[r.performed_by] || { name: "Unattributed", accent: "#9aa5b1" };
       var f = when(r.finished);
       return "<tr>" +
         '<td class="when">' + esc(f.date) + "<br>" + esc(f.time) + "</td>" +
