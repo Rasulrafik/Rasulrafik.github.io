@@ -7,7 +7,7 @@
 <meta name="description" content="Completed-run records for five standing agents. Written when a run ends, never simulated.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="assets/style.css?v=20270101173000">
+<link rel="stylesheet" href="assets/style.css?v=20270101174500">
 </head>
 <body>
 <a class="skip" href="#agents">Skip to the agents</a>
@@ -114,6 +114,18 @@
   </div>
 </dialog>
 
-<script src="assets/app.js?v=20270101173000"></script>
+<dialog id="status-dialog" class="status-dialog" aria-labelledby="status-dialog-title" aria-describedby="status-dialog-copy">
+  <div class="status-dialog-content">
+    <div class="status-dialog-head">
+      <p class="kicker">Run status</p>
+      <button class="close" id="status-dialog-close" type="button" aria-label="Close status explanation">Close</button>
+    </div>
+    <h2 id="status-dialog-title">Status</h2>
+    <p class="status-dialog-copy" id="status-dialog-copy"></p>
+    <p class="status-dialog-count" id="status-dialog-count"></p>
+  </div>
+</dialog>
+
+<script src="assets/app.js?v=20270101174500"></script>
 </body>
 </html>
