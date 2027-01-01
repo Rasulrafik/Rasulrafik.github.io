@@ -1,5 +1,5 @@
 {
- "as_of": "2027-01-01T14:16:05+05:30",
+ "as_of": "2027-01-01T18:12:00+05:30",
  "agents": [
   {
    "id": "chief-of-staff",
@@ -38,6 +38,32 @@
   }
  ],
  "runs": [
+  {
+   "id": "run-20270101-1743-add-status-explanations-and-per-agent",
+   "performed_by": "technical",
+   "reported_by": "chief-of-staff",
+   "task": "Add status explanations and per-agent run pop-ups",
+   "started": "2027-01-01T17:43:12+05:30",
+   "finished": "2027-01-01T17:52:57+05:30",
+   "status": "completed",
+   "outcome": "Added plain-language status explanations and run lists for each agent, including a zero-run message. Verified keyboard access, Escape and outside-tap dismissal, the published page, and the 390px layout.",
+   "links": [],
+   "source_agent_id": "agent-01MB5BJKDH32D73FRXCJGH7A7X",
+   "source_last_event": "2027-01-01T17:52:57+05:30"
+  },
+  {
+   "id": "run-20270101-1725-add-a-run-snapshot-overview",
+   "performed_by": "technical",
+   "reported_by": "chief-of-staff",
+   "task": "Add a run snapshot overview",
+   "started": "2027-01-01T17:25:39+05:30",
+   "finished": "2027-01-01T17:36:11+05:30",
+   "status": "completed",
+   "outcome": "Added run totals, per-agent counts and a status split, and moved the page explanation to the end. Verified the published page and 390px layout.",
+   "links": [],
+   "source_agent_id": "agent-01MB5BJKDH32D73FRXCJGH7A7X",
+   "source_last_event": "2027-01-01T17:36:11+05:30"
+  },
   {
    "id": "run-20270101-0007-update-the-progress-dashboard-after-a",
    "performed_by": "technical",
@@ -347,7 +373,7 @@
    "agent-01MB4PV2667N1TBR9134B8DMBN",
    "agent-01MB4Q36ED60PQXHZHPTQ92AT"
   ],
-  "last_sync": "2027-01-01T03:10:26+05:30",
+  "last_sync": "2027-01-01T18:12:00+05:30",
   "script": "agents/sync/merge_runs.py",
   "note": "A task agent listed here has been looked at. It is not expected to produce another run, so it is never merged again. Presence here does not mean the run has a row: a cancelled or empty run is reviewed and left off the page."
  }
