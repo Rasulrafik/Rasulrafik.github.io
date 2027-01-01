@@ -47,7 +47,75 @@
       .sort(function (a, b) { return new Date(b.finished) - new Date(a.finished); });
   }
 
+  function renderOverview(data) {
+    var host = document.getElementById("overview-grid");
+    var all = Array.isArray(data.runs) ? data.runs : [];
+    var newest = latest(all);
+    var active = data.agents.filter(function (a) {
+      return all.some(function (r) { return r.performed_by === a.id; });
+    }).length;
+    var lastFinished = newest ? esc(when(newest.finished).full) : "None yet";
+    var stats = '<div class="overview-stats">' +
+      '<div class="overview-stat"><span>Recorded runs</span><strong>' + all.length + '</strong></div>' +
+      '<div class="overview-stat"><span>Agents with runs</span><strong>' + active + ' of ' + data.agents.length + '</strong></div>' +
+      '<div class="overview-stat"><span>Last run finished</span><strong>' + lastFinished + '</strong></div>' +
+      '</div>';
+
+    if (!all.length) {
+      host.innerHTML = stats + '<div class="overview-empty"><p>No runs have been recorded yet. The charts will appear when a run is added.</p></div>';
+      return;
+    }
+
+    var counts = data.agents.map(function (a) {
+      return { agent: a, count: all.filter(function (r) { return r.performed_by === a.id; }).length };
+    });
+    var max = Math.max.apply(null, counts.map(function (x) { return x.count; }).concat([1]));
+    var bars = counts.map(function (x) {
+      var width = Math.max(0, Math.min(100, x.count / max * 100));
+      return '<li class="agent-bar-row" aria-label="' + esc(x.agent.name) + ': ' + x.count + (x.count === 1 ? ' run' : ' runs') + '">' +
+        '<span class="agent-bar-name" style="--accent:' + esc(x.agent.accent) + '"><span class="dot"></span><span>' + esc(x.agent.name) + '</span></span>' +
+        '<span class="agent-bar-track" aria-hidden="true"><span class="agent-bar-fill" style="--accent:' + esc(x.agent.accent) + ';width:' + width + '%"></span></span>' +
+        '<span class="agent-bar-count">' + x.count + (x.count === 1 ? ' run' : ' runs') + '</span></li>';
+    }).join("");
+
+    var statusColors = { completed: "#9ece6a", blocked: "#e0af68", failed: "#f7768e", cancelled: "#6b7d92", skipped: "#6b7d92" };
+    var byStatus = {};
+    all.forEach(function (r) {
+      var status = String(r.status || "unknown");
+      byStatus[status] = (byStatus[status] || 0) + 1;
+    });
+    var statuses = Object.keys(byStatus).sort(function (a, b) { return a.localeCompare(b); }).map(function (name) {
+      return { name: name, count: byStatus[name], color: statusColors[name] || "#7aa2f7" };
+    });
+    var circumference = 2 * Math.PI * 42;
+    var offset = 0;
+    var arcs = statuses.map(function (s) {
+      var length = s.count / all.length * circumference;
+      var circle = '<circle cx="60" cy="60" r="42" fill="none" stroke="' + s.color + '" stroke-width="13" stroke-dasharray="' + length + ' ' + (circumference - length) + '" stroke-dashoffset="' + (-offset) + '"></circle>';
+      offset += length;
+      return circle;
+    }).join("");
+    var label = statuses.map(function (s) { return s.name + ': ' + s.count; }).join(", ");
+    var legend = statuses.map(function (s) {
+      return '<li><span class="status-swatch" style="--swatch:' + s.color + '"></span><span>' + esc(s.name) + '</span><b>' + s.count + '</b></li>';
+    }).join("");
+
+    host.innerHTML = stats +
+      '<div class="overview-panels">' +
+        '<div class="viz-card"><h3>Runs per agent</h3><ul class="agent-bars" aria-label="Runs per agent">' + bars + '</ul></div>' +
+        '<div class="viz-card"><h3>Run status split</h3><div class="status-layout">' +
+          '<svg class="status-donut" viewBox="0 0 120 120" role="img" aria-label="Run status split: ' + esc(label) + '">' +
+            '<circle cx="60" cy="60" r="42" fill="none" stroke="#1e2836" stroke-width="13"></circle>' +
+            '<g transform="rotate(-90 60 60)">' + arcs + '</g>' +
+            '<text x="60" y="57" class="status-center">' + all.length + '</text>' +
+            '<text x="60" y="73" class="status-center-label">RUNS</text>' +
+          '</svg><ul class="status-legend" aria-label="Run status counts">' + legend + '</ul>' +
+        '</div></div>' +
+      '</div>';
+  }
+
   function render(data) {
+    renderOverview(data);
     var grid = document.getElementById("agent-grid");
     var tbody = document.querySelector("#run-table tbody");
     var byId = {};
@@ -159,6 +227,7 @@
       if (m) openPanel(data, m[1]);
     })
     .catch(function (err) {
+      document.getElementById("overview-grid").innerHTML = '<div class="overview-empty"><p>Could not load the run summary.</p></div>';
       document.getElementById("agent-grid").innerHTML =
         '<p class="empty">Could not load data/runs.json (' + esc(err.message) + ").</p>";
     });
