@@ -72,32 +72,37 @@
     var max = Math.max.apply(null, counts.map(function (x) { return x.count; }).concat([1]));
     var bars = counts.map(function (x) {
       var width = Math.max(0, Math.min(100, x.count / max * 100));
-      return '<li class="agent-bar-row" aria-label="' + esc(x.agent.name) + ': ' + x.count + (x.count === 1 ? ' run' : ' runs') + '">' +
+      var countLabel = x.count + (x.count === 1 ? ' run' : ' runs');
+      return '<li class="agent-bar-row"><button type="button" class="agent-bar-button" data-agent="' + esc(x.agent.id) + '" aria-haspopup="dialog" aria-controls="panel" aria-label="Open ' + esc(x.agent.name) + ' run list, ' + countLabel + '">' +
         '<span class="agent-bar-name" style="--accent:' + esc(x.agent.accent) + '"><span class="dot"></span><span>' + esc(x.agent.name) + '</span></span>' +
         '<span class="agent-bar-track" aria-hidden="true"><span class="agent-bar-fill" style="--accent:' + esc(x.agent.accent) + ';width:' + width + '%"></span></span>' +
-        '<span class="agent-bar-count">' + x.count + (x.count === 1 ? ' run' : ' runs') + '</span></li>';
+        '<span class="agent-bar-count">' + countLabel + '</span></button></li>';
     }).join("");
 
     var statusColors = { completed: "#9ece6a", blocked: "#e0af68", failed: "#f7768e", cancelled: "#6b7d92", skipped: "#6b7d92" };
-    var byStatus = {};
+    var byStatus = Object.create(null);
     all.forEach(function (r) {
       var status = String(r.status || "unknown");
       byStatus[status] = (byStatus[status] || 0) + 1;
     });
     var statuses = Object.keys(byStatus).sort(function (a, b) { return a.localeCompare(b); }).map(function (name) {
-      return { name: name, count: byStatus[name], color: statusColors[name] || "#7aa2f7" };
+      return { name: name, count: byStatus[name], color: Object.prototype.hasOwnProperty.call(statusColors, name) ? statusColors[name] : "#7aa2f7" };
     });
     var circumference = 2 * Math.PI * 42;
     var offset = 0;
     var arcs = statuses.map(function (s) {
       var length = s.count / all.length * circumference;
-      var circle = '<circle cx="60" cy="60" r="42" fill="none" stroke="' + s.color + '" stroke-width="13" stroke-dasharray="' + length + ' ' + (circumference - length) + '" stroke-dashoffset="' + (-offset) + '"></circle>';
+      var countLabel = s.count + (s.count === 1 ? ' run' : ' runs');
+      var label = 'Explain ' + s.name + ' status, ' + countLabel;
+      var circle = '<circle class="status-segment" data-status="' + esc(s.name) + '" role="button" tabindex="0" aria-label="' + esc(label) + '" cx="60" cy="60" r="42" fill="none" stroke="' + s.color + '" stroke-width="13" stroke-dasharray="' + length + ' ' + (circumference - length) + '" stroke-dashoffset="' + (-offset) + '"><title>' + esc(label) + '</title></circle>';
       offset += length;
       return circle;
     }).join("");
     var label = statuses.map(function (s) { return s.name + ': ' + s.count; }).join(", ");
     var legend = statuses.map(function (s) {
-      return '<li><span class="status-swatch" style="--swatch:' + s.color + '"></span><span>' + esc(s.name) + '</span><b>' + s.count + '</b></li>';
+      var countLabel = s.count + (s.count === 1 ? ' run' : ' runs');
+      var actionLabel = 'Explain ' + s.name + ' status, ' + countLabel;
+      return '<li><button type="button" class="status-legend-button" data-status="' + esc(s.name) + '" aria-haspopup="dialog" aria-controls="status-dialog" aria-label="' + esc(actionLabel) + '"><span class="status-swatch" style="--swatch:' + s.color + '"></span><span class="status-legend-name">' + esc(s.name) + '</span><b>' + s.count + '</b></button></li>';
     }).join("");
 
     host.innerHTML = stats +
@@ -112,6 +117,19 @@
           '</svg><ul class="status-legend" aria-label="Run status counts">' + legend + '</ul>' +
         '</div></div>' +
       '</div>';
+
+    host.addEventListener("click", function (e) {
+      var agentButton = e.target.closest(".agent-bar-button");
+      if (agentButton) openPanel(data, agentButton.dataset.agent, agentButton);
+      var statusControl = e.target.closest("[data-status]");
+      if (statusControl) openStatusPopup(data, statusControl.dataset.status, statusControl);
+    });
+    host.addEventListener("keydown", function (e) {
+      if (e.target.matches("circle.status-segment") && (e.key === "Enter" || e.key === " ")) {
+        e.preventDefault();
+        openStatusPopup(data, e.target.dataset.status, e.target);
+      }
+    });
   }
 
   function render(data) {
@@ -163,17 +181,59 @@
 
     grid.addEventListener("click", function (e) {
       var card = e.target.closest(".card");
-      if (card) openPanel(data, card.dataset.agent);
+      if (card) openPanel(data, card.dataset.agent, card);
     });
   }
 
   var dialog = document.getElementById("panel");
+  var statusDialog = document.getElementById("status-dialog");
+  var lastPanelTrigger = null;
+  var lastStatusTrigger = null;
 
-  function openPanel(data, id) {
+  function openStatusPopup(data, status, trigger) {
+    var meanings = {
+      completed: "The run finished and came back with a result.",
+      blocked: "The run started but could not finish because something outside it stopped it, such as a page that no longer existed or an input it did not have.",
+      failed: "The run stopped with an error instead of returning a successful result.",
+      cancelled: "The run was stopped before the work finished.",
+      skipped: "The work was intentionally left out rather than carried through."
+    };
+    var count = data.runs.filter(function (r) { return String(r.status || "unknown") === status; }).length;
+    var meaning = meanings[status] || "The page records this status, but does not define what it means.";
+    document.getElementById("status-dialog-title").textContent = status + " status";
+    document.getElementById("status-dialog-copy").textContent = meaning;
+    document.getElementById("status-dialog-count").textContent = count === 1
+      ? "There is 1 run with this status on this page."
+      : "There are " + count + " runs with this status on this page.";
+    lastStatusTrigger = trigger;
+    if (!statusDialog.open) {
+      if (typeof statusDialog.showModal === "function") statusDialog.showModal();
+      else statusDialog.setAttribute("open", "");
+    }
+    document.getElementById("status-dialog-close").focus();
+  }
+
+  document.getElementById("status-dialog-close").addEventListener("click", function () {
+    if (typeof statusDialog.close === "function") statusDialog.close();
+    else statusDialog.removeAttribute("open");
+  });
+  statusDialog.addEventListener("click", function (e) {
+    if (e.target === statusDialog) {
+      if (typeof statusDialog.close === "function") statusDialog.close();
+      else statusDialog.removeAttribute("open");
+    }
+  });
+  statusDialog.addEventListener("close", function () {
+    if (lastStatusTrigger && lastStatusTrigger.isConnected) lastStatusTrigger.focus();
+    lastStatusTrigger = null;
+  });
+
+  function openPanel(data, id, trigger) {
     var a = data.agents.filter(function (x) { return x.id === id; })[0];
     if (!a) return;
     var mine = runsFor(data, id);
     var last = latest(mine);
+    lastPanelTrigger = trigger || null;
 
     dialog.style.setProperty("--accent", a.accent);
     document.getElementById("panel-kicker").textContent = a.id;
@@ -200,11 +260,11 @@
             '<td><span class="outcome">' + esc(r.outcome) + "</span>" + linkRow(r.links) + "</td>" +
             "</tr>";
         }).join("")
-      : '<tr><td colspan="6" class="empty">No runs recorded. This agent has not finished a task yet.</td></tr>';
+      : '<tr><td colspan="6" class="empty">No recorded runs yet.</td></tr>';
 
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");
-    dialog.focus();
+    document.getElementById("panel-close").focus();
   }
 
   function closePanel() {
@@ -217,6 +277,8 @@
   dialog.addEventListener("click", function (e) { if (e.target === dialog) closePanel(); });
   dialog.addEventListener("close", function () {
     if (location.hash.indexOf("#agent-") === 0) history.replaceState(null, "", location.pathname);
+    if (lastPanelTrigger && lastPanelTrigger.isConnected) lastPanelTrigger.focus();
+    lastPanelTrigger = null;
   });
 
   fetch("data/runs.json", { cache: "no-store" })
