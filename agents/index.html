@@ -22,10 +22,14 @@
 </header>
 
 <main class="wrap">
-  <section class="notice" aria-labelledby="notice-h">
-    <h2 id="notice-h">What this page is, and is not</h2>
-    <p>Every row below is a run that actually happened. A record is written when the run finishes: who did it, what it was, when it started and ended, what came back.</p>
-    <p>There is no live feed. This page cannot see inside a run in progress, so it never shows one. An agent with no rows is <strong>quiet</strong>: nothing has finished yet, and nothing is invented to fill the space.</p>
+  <section id="overview" aria-labelledby="overview-h">
+    <div class="section-head">
+      <h2 id="overview-h">Run snapshot</h2>
+      <p class="hint">A live summary of the records on this page.</p>
+    </div>
+    <div class="overview-grid" id="overview-grid" aria-live="polite">
+      <p class="empty">Loading recorded runs…</p>
+    </div>
   </section>
 
   <section id="agents" aria-labelledby="agents-h">
@@ -67,6 +71,12 @@
     </div>
     <p class="fineprint">Pause, resume and stop are handled where the agent actually runs, not on this page. A button here would pause nothing, so there isn't one.</p>
   </section>
+
+  <section class="notice" aria-labelledby="notice-h">
+    <h2 id="notice-h">What this page is, and is not</h2>
+    <p>Every row below is a run that actually happened. A record is written when the run finishes: who did it, what it was, when it started and ended, what came back.</p>
+    <p>There is no live feed. This page cannot see inside a run in progress, so it never shows one. An agent with no rows is <strong>quiet</strong>: nothing has finished yet, and nothing is invented to fill the space.</p>
+  </section>
 </main>
 
 <footer class="site">
@@ -104,6 +114,6 @@
   </div>
 </dialog>
 
-<script src="assets/app.js?v=20261231060536"></script>
+<script src="assets/app.js?v=20270101173000"></script>
 </body>
 </html>
