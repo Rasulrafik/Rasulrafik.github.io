@@ -1,5 +1,5 @@
 {
- "as_of": "2027-01-01T18:12:00+05:30",
+ "as_of": "2027-01-02T18:15:30+05:30",
  "agents": [
   {
    "id": "chief-of-staff",
@@ -38,6 +38,19 @@
   }
  ],
  "runs": [
+  {
+   "id": "run-20270102-0930-refresh-the-career-profile-activity",
+   "performed_by": "career",
+   "reported_by": "chief-of-staff",
+   "task": "Refresh the career profile activity indicator without changing its content",
+   "started": "2027-01-02T09:30:35+05:30",
+   "finished": "2027-01-02T17:32:51+05:30",
+   "status": "completed",
+   "outcome": "Completed the profile refresh and restored its original text. The live profile showed an updated-today status during the later verification.",
+   "links": [],
+   "source_agent_id": "agent-01MB279SYSRKFYG51SXY09Y7QV",
+   "source_last_event": "2027-01-02T17:32:51+05:30"
+  },
   {
    "id": "run-20270101-1743-add-status-explanations-and-per-agent",
    "performed_by": "technical",
@@ -373,7 +386,7 @@
    "agent-01MB4PV2667N1TBR9134B8DMBN",
    "agent-01MB4Q36ED60PQXHZHPTQ92AT"
   ],
-  "last_sync": "2027-01-01T18:12:00+05:30",
+  "last_sync": "2027-01-02T18:15:30+05:30",
   "script": "agents/sync/merge_runs.py",
   "note": "A task agent listed here has been looked at. It is not expected to produce another run, so it is never merged again. Presence here does not mean the run has a row: a cancelled or empty run is reviewed and left off the page."
  }
